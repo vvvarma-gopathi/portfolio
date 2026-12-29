@@ -5,6 +5,7 @@ import FunProjects from './components/FunProjects'
 import ReactProjects from './components/ReactProjects'
 import Skills from './components/Skills'
 import About from './components/About'
+import Experience from './components/Experience'
 import Training from './components/Training'
 import Achievements from './components/Achievements'
 import Contact from './components/Contact'
@@ -318,7 +319,7 @@ function Hero() {
         <h1>Engineering useful AI<br className="desktop-break" /> with Python, modern<br className="desktop-break" /> web technologies, and LLMs.</h1>
         <p className="hero-description">I build full-stack web applications and AI-powered solutions that solve real problems, from backend services to intelligent user experiences.</p>
         <div className="hero-contact"><span><i className="bi bi-geo-alt"></i> Hyderabad, India</span><a href="mailto:vishnuvardhangopathi@gmail.com">✉ &nbsp; vishnuvardhangopathi@gmail.com</a></div>
-        <div className="hero-actions"><a className="button button-primary" href="#projects">View My Projects <span><i className="bi bi-arrow-right-square-fill"></i></span></a><a className="button" href="/Vishnu_Varma_PythonGenAI_Resume.docx" download="Vishnu_Varma_PythonGenAI_Resume.docx">Download Resume <span><i className="bi bi-box-arrow-down"></i></span></a></div>
+        <div className="hero-actions"><a className="button button-primary" href="#projects">View My Projects <span><i className="bi bi-arrow-right-square-fill"></i></span></a><a className="button" href="/vishnu_varma_python_GenAI_resume.pdf" download="vishnu_varma_python_GenAI_resume.pdf">Download Resume <span><i className="bi bi-box-arrow-down"></i></span></a></div>
       </div>
       <div className="hero-visual" aria-hidden="true" />
       <div className="stats-strip">
@@ -467,6 +468,7 @@ function App() {
         <ReactProjects />
         <Training />
         <About />
+        <Experience />
         <Achievements />
         <Contact />
       </main>

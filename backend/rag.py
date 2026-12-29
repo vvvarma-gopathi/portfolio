@@ -2,6 +2,7 @@ import hashlib
 import logging
 from dataclasses import dataclass
 from functools import lru_cache
+from pathlib import Path
 from typing import Sequence
 
 import chromadb
@@ -85,6 +86,41 @@ def add_document_chunks(chunks: Sequence[str], source: str) -> int:
     return len(clean_chunks)
 
 
+def index_professional_experience() -> int:
+    """Index the public-facing Wexa AI experience entry in the portfolio collection."""
+    path = Path(__file__).resolve().parent / "knowledge" / "wexa_ai_experience.md"
+    text = path.read_text(encoding="utf-8")
+    chunk_size = 1000
+    overlap = 150
+    chunks = [
+        text[start : start + chunk_size].strip()
+        for start in range(0, len(text), chunk_size - overlap)
+    ]
+    chunks = [chunk for chunk in chunks if chunk]
+    source = path.name
+    expected_ids = {
+        hashlib.sha256(f"{source}:{index}:{chunk}".encode("utf-8")).hexdigest()
+        for index, chunk in enumerate(chunks)
+    }
+    collection = _get_collection()
+    existing_ids = set(
+        collection.get(where={"source": source}, include=["metadatas"])["ids"]
+    )
+    if existing_ids == expected_ids:
+        return len(chunks)
+
+    count = add_document_chunks(chunks, source=source)
+    stale_ids = existing_ids - expected_ids
+    if stale_ids:
+        collection.delete(ids=list(stale_ids))
+    return count
+
+
+@lru_cache
+def _ensure_professional_experience_indexed() -> None:
+    index_professional_experience()
+
+
 def _retrieve_relevant_chunks(query: str, limit: int) -> list[RetrievedChunk]:
     collection = _get_collection()
     collection_size = collection.count()
@@ -114,6 +150,7 @@ def _retrieve_relevant_chunks(query: str, limit: int) -> list[RetrievedChunk]:
 def generate_answer(message: str) -> tuple[str, list[str]]:
     """Answer a question using retrieved ChromaDB context and Gemini."""
     settings = get_settings()
+    _ensure_professional_experience_indexed()
     chunks = _retrieve_relevant_chunks(message, settings.rag_top_k)
     if not chunks:
         return (

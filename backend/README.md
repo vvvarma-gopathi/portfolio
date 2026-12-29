@@ -51,3 +51,8 @@ add_document_chunks(
     source="projects",
 )
 ```
+
+The public-facing Wexa AI experience entry in `knowledge/wexa_ai_experience.md`
+is indexed automatically before the first assistant response. To index it
+manually, run `uv run python ingest.py` from this directory. Both paths require
+`GEMINI_API_KEY` for embeddings.
