@@ -45,6 +45,9 @@ const groups = [
       ['Vector DB', ''],
       ['Prompt Engineering', 'devicon-jupyter-plain colored'],
       ['AI Agent Tool Calling', 'devicon-python-plain colored'],
+      ['Model Context Protocol (MCP)', ''],
+      ['Agent Integrations', ''],
+      ['LangChain', ''],
     ],
   },
   {
@@ -58,6 +61,9 @@ const groups = [
       ['Async Programming', 'devicon-nodejs-plain colored'],
       ['OOP', 'devicon-python-plain colored'],
       ['Web Scraping', 'devicon-selenium-original colored'],
+      ['Playwright', ''],
+      ['Debugging', ''],
+      ['Linux', 'devicon-linux-plain colored'],
     ],
   },
 ]

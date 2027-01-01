@@ -35,6 +35,21 @@ Send a question to `POST /assistant`:
 {"message": "What projects has Varma built?"}
 ```
 
+Follow-up questions can include up to 12 recent user/assistant messages:
+
+```json
+{
+  "message": "What technologies does that project use?",
+  "history": [
+    {"role": "user", "content": "Tell me about Agile Bot"},
+    {"role": "assistant", "content": "Agile Bot is a project management application..."}
+  ]
+}
+```
+
+The frontend keeps this history for the current assistant conversation and sends
+it with each question so follow-ups can use prior context.
+
 The response contains an `answer` and the retrieved document `sources`.
 
 ## Add knowledge to ChromaDB

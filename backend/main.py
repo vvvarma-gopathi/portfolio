@@ -1,4 +1,5 @@
 import logging
+from typing import Literal
 
 from email_validator import EmailNotValidError, validate_email
 from fastapi import FastAPI, HTTPException
@@ -33,8 +34,22 @@ app.add_middleware(
 )
 
 
+class ConversationMessage(BaseModel):
+    role: Literal["user", "assistant"]
+    content: str = Field(min_length=1, max_length=4000)
+
+    @field_validator("content")
+    @classmethod
+    def strip_content(cls, content: str) -> str:
+        content = content.strip()
+        if not content:
+            raise ValueError("Conversation messages must not be blank.")
+        return content
+
+
 class AssistantRequest(BaseModel):
     message: str = Field(min_length=1, max_length=4000)
+    history: list[ConversationMessage] = Field(default_factory=list, max_length=12)
 
     @field_validator("message")
     @classmethod
@@ -141,7 +156,8 @@ def assistant(request: AssistantRequest) -> AssistantResponse:
         )
 
     try:
-        answer, sources = generate_answer(request.message)
+        history = [(turn.role, turn.content) for turn in request.history]
+        answer, sources = generate_answer(request.message, history)
     except AssistantConfigurationError as exc:
         raise HTTPException(status_code=503, detail=str(exc)) from exc
     except APIError as exc:

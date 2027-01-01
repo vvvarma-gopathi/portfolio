@@ -19,6 +19,11 @@ type AssistantResponse = {
   sources: string[]
 }
 
+type ConversationTurn = {
+  role: 'user' | 'assistant'
+  content: string
+}
+
 type ChatMessage = {
   id: number
   role: 'user' | 'assistant' | 'error'
@@ -134,12 +139,16 @@ function Assistant() {
 
     addMessage('user', trimmed)
     setIsLoading(true)
+    const history: ConversationTurn[] = messages
+      .filter((item): item is ChatMessage & { role: 'user' | 'assistant' } => item.role !== 'error')
+      .slice(-12)
+      .map(({ role, text }) => ({ role, content: text.slice(0, 4000) }))
 
     try {
       const response = await fetch('https://portfolio-9jph.onrender.com/assistant', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message: trimmed }),
+        body: JSON.stringify({ message: trimmed, history }),
       })
 
       if (!response.ok) {
